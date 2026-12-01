@@ -1212,3 +1212,6 @@ html,body{overflow-x:clip}
 .site-header .logo{display:block;line-height:0;filter:none}
 .site-header .logo .lg-logo{display:block;width:290px;max-width:84vw;height:auto;margin:0 auto}
 @media(min-width:900px){.site-header .logo .lg-logo{width:430px}}
+
+/* services hero text in site green */
+body .hero-services h1,body .hero-services p{color:#276852}

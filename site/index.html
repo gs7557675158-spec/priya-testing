@@ -6,10 +6,9 @@
 <meta name="description" content="Luxury Weddings by RedKnot — extraordinary weddings, thoughtfully crafted. Private worlds, beautifully orchestrated.">
 <meta name="theme-color" content="#f4d6d2">
 <title>Home | Tied Once by RedKnot</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261242">
+<link rel="preload" href="assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261243">
 </head>
 <body class="page-index">
 <header class="site-header on-hero">
@@ -18,7 +17,7 @@
 </header>
 <main>
 
-<section class="hero hero-home"><picture><source media="(min-width:900px)" srcset="assets/img/hero-desktop.jpg"><img class="bg" src="assets/img/hero-mobile.jpg" alt=""></picture><div class="shade home-shade"></div>
+<section class="hero hero-home"><picture><source media="(min-width:900px)" srcset="assets/img/hero-desktop.jpg"><img class="bg" src="assets/img/hero-mobile.jpg" alt="" fetchpriority="high" decoding="async"></picture><div class="shade home-shade"></div>
   <div class="hero-in reveal">
     <h1>A knot is how<br>a family says:<br>it holds.</h1>
     <p class="kicker">PRIVATE WORLDS.<br>BEAUTIFULLY ORCHESTRATED.</p>
@@ -31,13 +30,13 @@
     <h2>Extraordinary<br>Weddings.<br>Thoughtfully Crafted.</h2>
     <p>A confluence of culture, beauty and impeccable execution — for celebrations that are deeply personal and truly unforgettable.</p>
   </div>
-  <div class="intro-img"><img src="assets/img/intro-bg.jpg" alt=""></div>
+  <div class="intro-img"><img src="assets/img/intro-bg.jpg" alt="" loading="lazy" decoding="async"></div>
 </section>
 <section class="pillars">
-  <div class="reveal"><img src="assets/img/ic-craft.png" alt=""><span>WEDDING<br>CRAFT</span></div>
-  <div class="reveal"><img src="assets/img/ic-creative.png?v=5" alt=""><span>CREATIVE<br>DIRECTION</span></div>
-  <div class="reveal"><img src="assets/img/ic-flawless.png?v=5" alt=""><span>FLAWLESS<br>EXECUTION</span></div>
-  <div class="reveal"><img src="assets/img/ic-hospitality.png" alt=""><span>BESPOKE<br>HOSPITALITY</span></div>
+  <div class="reveal"><img src="assets/img/ic-craft.png" alt="" loading="lazy" decoding="async"><span>WEDDING<br>CRAFT</span></div>
+  <div class="reveal"><img src="assets/img/ic-creative.png?v=5" alt="" loading="lazy" decoding="async"><span>CREATIVE<br>DIRECTION</span></div>
+  <div class="reveal"><img src="assets/img/ic-flawless.png?v=5" alt="" loading="lazy" decoding="async"><span>FLAWLESS<br>EXECUTION</span></div>
+  <div class="reveal"><img src="assets/img/ic-hospitality.png" alt="" loading="lazy" decoding="async"><span>BESPOKE<br>HOSPITALITY</span></div>
 </section>
 <section class="film film-decor"><img class="bg" src="assets/img/design-decor.jpg" alt="" loading="lazy" decoding="async"><div class="shade film-shade"></div>
   <div class="film-in reveal"><h2>Moments become<br>legacies here.</h2></div>

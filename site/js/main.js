@@ -36,10 +36,10 @@
             access_key: 'c6015407-563a-4033-8137-932b35355d75', subject: 'New wedding enquiry – ' + f.name.value.trim() + ' (Luxury Weddings by RedKnot website)',
       from_name: 'RedKnot Website', replyto: f.email.value.trim()
     };
+    var fd = new FormData(); Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
+      body: fd /* FormData = simple request, no CORS preflight */
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
         if (res.ok && res.j.success === true) { thanks.hidden = false; f.reset(); }

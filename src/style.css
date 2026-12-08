@@ -1215,3 +1215,29 @@ html,body{overflow-x:clip}
 
 /* services hero text in site green */
 body .hero-services h1,body .hero-services p{color:#276852}
+
+/* header side artwork + logo thread grow animation */
+.hdr-art{position:absolute;z-index:-1;left:0;right:0;top:0;bottom:0;pointer-events:none;overflow:hidden}
+.site-header.on-hero .hdr-art{bottom:-18px;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.hdr-art i{position:absolute;display:block;bottom:0;background-repeat:no-repeat;background-size:100% 100%}
+.hdr-art .ha-l,.hdr-art .ha-r{height:100%;aspect-ratio:186/295}
+.hdr-art .ha-l{left:0;background-image:url(../assets/img/hdr-left.webp);transform-origin:0 100%}
+.hdr-art .ha-r{right:0;aspect-ratio:190/295;background-image:url(../assets/img/hdr-right.webp);transform-origin:100% 100%}
+.hdr-art .ha-w{left:0;right:0;height:34%;background-image:url(../assets/img/hdr-wave.webp)}
+@media(max-width:899px){.hdr-art .ha-l{left:-26px}.hdr-art .ha-r{right:-26px}.hdr-art .ha-w{height:26%}}
+@keyframes haWave{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes haUp{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes haFloat{0%,100%{transform:rotate(-1.4deg) translateY(0)}50%{transform:rotate(1.4deg) translateY(-3px)}}
+@keyframes haGlint{0%,100%{filter:saturate(1)}50%{filter:saturate(1.12)}}
+.lg-grow .hdr-art .ha-w{animation:haWave 2.2s cubic-bezier(.45,.05,.25,1) 1.1s both,haGlint 8s ease-in-out 4s infinite}
+.lg-grow .hdr-art .ha-l{animation:haUp 1.9s cubic-bezier(.4,.1,.3,1) 1.7s both,haFloat 6s ease-in-out 3.7s infinite,haGlint 9s ease-in-out 5s infinite}
+.lg-grow .hdr-art .ha-r{animation:haUp 1.9s cubic-bezier(.4,.1,.3,1) 2s both,haFloat 6.5s ease-in-out 4s infinite reverse,haGlint 9s ease-in-out 6s infinite}
+@media(prefers-reduced-motion:reduce){.lg-grow .hdr-art i{animation:none}}
+body .site-header .logo{display:block;position:relative;width:290px;max-width:84vw;margin:0 auto}
+body .site-header .logo .lg-logo{width:100%;height:auto;margin:0}
+.site-header .logo .lg-bot{position:absolute;left:0;top:0;clip-path:inset(58% 0 0 0)}
+.site-header .logo .lg-top{clip-path:inset(0 0 42% 0)}
+@media(min-width:900px){body .site-header .logo{width:430px}}
+@keyframes lgGrow{from{clip-path:inset(0 42.5% 42% 42.5%)}to{clip-path:inset(0 0 42% 0)}}
+.lg-grow .site-header .logo .lg-top{animation:lgGrow 1.9s cubic-bezier(.22,.7,.25,1) .35s both}
+@media(prefers-reduced-motion:reduce){.lg-grow .site-header .logo .lg-top{animation:none}}

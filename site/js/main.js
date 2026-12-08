@@ -33,16 +33,16 @@
     var data = {
       name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
       wedding_date: f.date.value.trim(), location: f.location.value.trim(), message: f.message.value.trim(),
-      _subject: 'New wedding enquiry – ' + f.name.value.trim() + ' (Luxury Weddings by RedKnot website)',
-      _template: 'table', _captcha: 'false'
+            access_key: 'c6015407-563a-4033-8137-932b35355d75', subject: 'New wedding enquiry – ' + f.name.value.trim() + ' (Luxury Weddings by RedKnot website)',
+      from_name: 'RedKnot Website', replyto: f.email.value.trim()
     };
-    fetch('https://formsubmit.co/ajax/events@redknot.co.in', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (res.ok && String(res.j.success) !== 'false') { thanks.hidden = false; f.reset(); }
+        if (res.ok && res.j.success === true) { thanks.hidden = false; f.reset(); }
         else showFail(data);
       })
       .catch(function () { showFail(data); })

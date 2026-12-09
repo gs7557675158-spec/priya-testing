@@ -23,7 +23,7 @@
     /* Fallback: if the mail service is unreachable, offer a ready-filled email so no enquiry is lost */
     function showFail(d) {
       if (!fail) return;
-      var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nWedding date: ' + d.wedding_date + '\nLocation: ' + d.location + '\n\n' + d.message;
+      var body = 'Name: ' + d.name + '\nEmail: ' + d.email + '\nPhone: ' + d.phone + '\nWedding date: ' + d.date + '\nLocation: ' + d.location + '\n\n' + d.message;
       var a = fail.querySelector('a');
       if (a) a.href = 'mailto:events@redknot.co.in?subject=' + encodeURIComponent('Wedding enquiry – ' + d.name) + '&body=' + encodeURIComponent(body);
       fail.hidden = false;
@@ -32,17 +32,14 @@
     btn.disabled = true; btn.textContent = 'SENDING…';
     var data = {
       name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
-      wedding_date: f.date.value.trim(), location: f.location.value.trim(), message: f.message.value.trim(),
-            access_key: 'c6015407-563a-4033-8137-932b35355d75', subject: 'New wedding enquiry – ' + f.name.value.trim() + ' (Luxury Weddings by RedKnot website)',
-      from_name: 'RedKnot Website', replyto: f.email.value.trim()
+      date: f.date.value.trim(), location: f.location.value.trim(), message: f.message.value.trim()
     };
-    var fd = new FormData(); Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: fd /* FormData = simple request, no CORS preflight */
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (res.ok && res.j.success === true) { thanks.hidden = false; f.reset(); }
+    /* Saved to the Google Sheet and emailed by the Apps Script (see google-apps-script.gs) */
+    var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwvcACMgGEWAEqFMY445t_pk9KzJlINsq3ON9ThWzDSSQnDaPkix276B88P9iZTSMmL/exec';
+    fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok === true) { thanks.hidden = false; f.reset(); }
         else showFail(data);
       })
       .catch(function () { showFail(data); })

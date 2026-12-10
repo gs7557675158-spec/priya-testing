@@ -16,31 +16,45 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheets()[0];                              // first tab of your sheet
     var when = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd MMM yyyy, hh:mm a');
-    sh.appendRow([when, p.name, p.email, p.phone, p.date || '', p.location || '', p.message || '']);
+    var row = sh.getLastRow() + 1;
+    sh.getRange(row, 1, 1, 7).setValues([[when, p.name, p.email, p.phone, p.date || '', p.location || '', p.message || '']]);
 
-    var body =
-      'New wedding enquiry from the website\n\n' +
-      'Name: ' + p.name + '\n' +
-      'Email: ' + p.email + '\n' +
-      'Phone: ' + p.phone + '\n' +
-      'Wedding date: ' + (p.date || '-') + '\n' +
-      'Location: ' + (p.location || '-') + '\n\n' +
-      'Message:\n' + (p.message || '-') + '\n\n' +
-      'Received: ' + when + ' (IST)\n' +
-      'All enquiries: ' + ss.getUrl();
-    MailApp.sendEmail({
-      to: NOTIFY_EMAIL,
-      replyTo: p.email,
-      subject: 'New wedding enquiry - ' + p.name + ' (Luxury Weddings by RedKnot website)',
-      body: body,
-      name: 'RedKnot Website'
-    });
+    var status = 'Email sent to ' + NOTIFY_EMAIL;
+    try {
+      sendMail_(p, when, ss.getUrl());
+    } catch (mailErr) {
+      status = 'EMAIL FAILED: ' + mailErr;       // shown in column H so you can see the reason
+    }
+    sh.getRange(row, 8).setValue(status);
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
   } finally {
     try { lock.releaseLock(); } catch (x) {}
   }
+}
+
+function sendMail_(p, when, sheetUrl) {
+  var body = [
+    'New wedding enquiry from the website', '',
+    'Name: ' + p.name,
+    'Email: ' + p.email,
+    'Phone: ' + p.phone,
+    'Wedding date: ' + (p.date || '-'),
+    'Location: ' + (p.location || '-'), '',
+    'Message:', (p.message || '-'), '',
+    'Received: ' + when + ' (IST)',
+    'All enquiries: ' + sheetUrl
+  ].join('\n');
+  GmailApp.sendEmail(NOTIFY_EMAIL, 'New wedding enquiry - ' + p.name + ' (Luxury Weddings by RedKnot website)', body, {
+    replyTo: p.email,
+    name: 'RedKnot Website'
+  });
+}
+
+/** Run this ONCE from the editor (select testEmail > Run) to grant email permission and send a test mail. */
+function testEmail() {
+  sendMail_({ name: 'Test', email: 'test@example.com', phone: '0000', message: 'Permission test' }, 'now', SpreadsheetApp.getActiveSpreadsheet().getUrl());
 }
 
 function doGet() { return out_({ ok: true, info: 'RedKnot enquiry endpoint is running' }); }

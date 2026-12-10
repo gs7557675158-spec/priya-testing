@@ -1241,3 +1241,11 @@ body .site-header .logo .lg-logo{width:100%;height:auto;margin:0}
 @keyframes lgGrow{from{clip-path:inset(0 42.5% 42% 42.5%)}to{clip-path:inset(0 0 42% 0)}}
 .lg-grow .site-header .logo .lg-top{animation:lgGrow 1.9s cubic-bezier(.22,.7,.25,1) .35s both}
 @media(prefers-reduced-motion:reduce){.lg-grow .site-header .logo .lg-top{animation:none}}
+
+/* desktop only: wider, smoother logo - longer thread, same knot and lettering size */
+.site-header .logo picture{display:block}
+@media(min-width:900px){
+  body .site-header .logo,body .site-header .logo .lg-logo{width:574px}
+  .lg-grow .site-header .logo .lg-top{animation-name:lgGrowWide}
+}
+@keyframes lgGrowWide{from{clip-path:inset(0 44.4% 42% 44.4%)}to{clip-path:inset(0 0 42% 0)}}
